@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15365e">
+<meta name="description" content="40 questions de sixième pour s’entraîner à la division euclidienne, aux multiples, aux diviseurs et aux critères de divisibilité. Faicel Missaoui · ISC Carthage.">
+<meta property="og:title" content="QFM de sixième · Division euclidienne et divisibilité">
+<meta property="og:description" content="40 questions progressives avec coups de pouce et corrections · Faicel Missaoui · ISC Carthage">
+<title>QFM · Division euclidienne et divisibilité · Faicel Missaoui</title>
+<style>:root{color-scheme:light;--navy:#10264c;--ink:#132e51;--muted:#4d6480;--blue:#1254a5;--line:#c8d7e6;--ice:#f3f8fc;--gold:#f6c555;--green:#066449;font:100%/1.5 "Inter","Aptos","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#eaf2f8;color:var(--ink)}
+button,a{touch-action:manipulation}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #a85a00;outline-offset:3px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+.frame{max-width:1300px;width:calc(100% - 72px);margin:auto}
+.mast{background:#fff;border-bottom:3px solid #edb64e}
+.mast .frame{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{width:min(380px,48%);height:auto;display:block}
+.author{display:flex;flex-direction:column;text-align:right;font-size:.91rem;color:var(--muted)}
+.author strong{font-size:clamp(1.05rem,2vw,1.35rem);color:#124f9b;line-height:1.25;font-weight:800}
+.hero{background:#15365e;color:white;overflow:hidden}
+.hero .frame{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:150px;padding-block:24px}
+.kicker{font-size:.86rem;font-weight:760;letter-spacing:.10em;text-transform:uppercase;line-height:1.4;margin:0}
+.hero .kicker{color:#ffda81;display:flex;align-items:center;gap:10px}
+.hero .kicker:before{content:"";width:26px;height:3px;background:#f4c760;border-radius:5px}
+h1{margin:6px 0 0;font-size:clamp(1.85rem,4.1vw,3.6rem);line-height:1.08;letter-spacing:-.047em;font-weight:730;text-wrap:balance}
+.hero-art{flex:0 0 200px;display:grid;place-items:center;position:relative;isolation:isolate;align-self:stretch}
+.hero-art:before{content:"";position:absolute;inset:-30px -40px;background-image:linear-gradient(#759dcc26 1px,transparent 1px),linear-gradient(90deg,#759dcc26 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse,black 30%,transparent 78%);z-index:-1}
+.divcard{transform:rotate(-4deg);font:600 1.25rem/1.2 ui-monospace,monospace;width:103px;display:grid;grid-template-columns:1.15fr 1fr;color:#fff;letter-spacing:.03em}
+.divcard span{padding:5px 8px;text-align:center}
+.divcard span:nth-child(2),.divcard span:nth-child(4){border-left:2px solid #c5dcff}
+.divcard span:nth-child(2){border-bottom:2px solid #c5dcff}
+.divcard span:nth-child(3){color:#ffdc82}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(238px,285px);align-items:start;gap:24px;padding-block:25px 24px}
+.panel{border-radius:17px;background:#fff;box-shadow:0 4px 15px #15345309;border:1px solid #d5e1ec;min-width:0}
+.question{padding:clamp(20px,2.3vw,34px);position:relative}
+.qtop,.panelhead,.progressline,.controls,.pick,.tools,.resetactions,.sectionrow{display:flex;align-items:center}
+.qtop{justify-content:space-between;gap:1rem;margin-bottom:15px}
+.qtag{color:#19569e;font-weight:760;font-size:.91rem;letter-spacing:.035em}
+.phase{color:var(--muted);font-size:.93rem;text-align:right}
+h2{margin:0;font-size:clamp(1.4rem,2.45vw,2.15rem);line-height:1.25;letter-spacing:-.03em;text-wrap:pretty}
+.stim{display:flex;align-items:center;justify-content:center;min-height:64px;margin:18px 0 4px;background-color:#f1f7fc;background-image:radial-gradient(#aebfd4 0.75px,transparent 0.75px);background-size:14px 14px;border:1px solid #d6e3ee;border-radius:12px;padding:14px;text-align:center;font-size:clamp(1.45rem,2.8vw,2.05rem);font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.jetset{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(5px,1.3vw,18px)}
+.pack,.loose{display:grid;grid-template-columns:repeat(3,1fr);place-items:center;gap:4px;padding:6px 7px}
+.pack{border:1.5px solid #5a8db8;background:white;border-radius:8px}
+.loose{grid-template-columns:repeat(2,1fr)}
+.token{width:clamp(7px,1.3vw,15px);aspect-ratio:1;background:#2769a4;border-radius:100%;box-shadow:inset 0 -2px 0 #104979}
+.loose .token{background:#e8ae42;box-shadow:inset 0 -2px 0 #a66b17}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.pick{gap:11px;text-align:left;min-height:60px;border-radius:11px;background:#fff;border:1.5px solid #c3d3e3;font-weight:650;line-height:1.3;font-size:clamp(1.06rem,1.45vw,1.3rem);padding:11px 13px}
+.letter{width:33px;height:33px;border-radius:9px;background:#eaf1f9;color:#1a4c83;display:grid;place-items:center;font-weight:750;font-size:1rem;flex:none}
+.pick:hover:not(:disabled),.action:hover:not(:disabled),.topic:hover,.square:hover,.link:hover{border-color:#5685b4;background:#eff6fd}
+.pick.wrong{border-color:#aa570d;background:#fff4e8;color:#71350a}
+.pick.right{border-color:#218568;background:#e8f7ef;color:#135840}
+.pick.right .letter{background:#136a50;color:white}
+.pick.wrong .letter{background:#9a4f12;color:white}
+.tools{gap:9px;flex-wrap:wrap;margin-block:16px 0}
+.action,.link,.primary{border-radius:9px;padding:9px 13px;min-height:44px;line-height:1.3;font-weight:650}
+.action{border:1px solid #b9cde0;background:white;color:#214f80;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.action.hintbtn{color:#71480e;background:#fff7e2;border-color:#dfc586}
+.icon{width:19px;height:19px;display:inline-block;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hint,.feedback{border-left:4px solid;border-radius:8px;padding:12px 14px;margin-top:12px}
+.hint{border-color:#d4a13e;background:#fff7df;color:#674309}
+.feedback{background:#eef4fc;border-color:#5783b5}
+.feedback.success{background:#e9f8f0;color:#104d3c;border-color:#2c906d}
+.feedback.retry{background:#fff1e7;color:#783b16;border-color:#c77732}
+.feedback strong,.hint strong{display:block;font-size:1.08em}
+.feedback p,.hint p{margin:2px 0 0}
+.controls{padding-top:15px;margin-top:17px;border-top:1px solid #d8e3ed;justify-content:space-between;gap:10px}
+.link{border:1px solid transparent;background:transparent;color:#325b82}
+.link:disabled{color:#65778a;opacity:.7}
+.primary{background:#185399;color:#fff;border:1px solid #185399}
+.primary:hover{background:#0e3d78}
+.side{padding:19px}
+.panelhead{justify-content:space-between;gap:8px}
+.side h2{font-size:1.22rem}
+.progressline{justify-content:space-between;color:var(--muted);font-size:.92rem;margin:14px 0 5px}
+.progressline strong{color:var(--ink)}
+progress{width:100%;height:7px;display:block;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#dde8f1}
+progress::-webkit-progress-bar{background:#dde8f1}
+progress::-webkit-progress-value{background:#2576a7;border-radius:10px}
+progress::-moz-progress-bar{background:#2576a7;border-radius:10px}
+.topiclist{display:grid;gap:5px;margin:17px 0 14px}
+.topic{width:100%;display:flex;gap:10px;align-items:center;border:1px solid transparent;border-radius:9px;padding:8px;background:transparent;text-align:left;line-height:1.28}
+.topic .badge{border-radius:9px;display:grid;place-items:center;flex:none;width:29px;height:33px;background:#eef3f8;color:#435d78;font-weight:700}
+.topic strong{display:block;font-size:.96rem}
+.topic small{color:var(--muted);font-size:.84rem}
+.topic.current{background:#eaf3fc;border-color:#c1d8ed}
+.topic.current .badge{background:#1e548a;color:white}
+.side .action{width:100%}
+.mobilemenu{display:none}
+.foot{color:var(--muted);font-size:.88rem;margin-bottom:28px}
+.foot summary{cursor:pointer;padding:8px 0;width:fit-content}
+.foot p{max-width:90ch}
+a{color:#14599d}
+dialog{color:var(--ink);border:1px solid #d0deeb;border-radius:16px;padding:clamp(16px,3vw,28px);max-height:90dvh;max-width:calc(100vw - 24px);width:600px;box-shadow:0 14px 70px #081f4166}
+dialog::backdrop{background:#112a4ec2}
+dialog h2{font-size:1.45rem}
+dialog h3{font-size:1rem;margin:14px 0 6px}
+dialog form{margin:0}
+.squares{display:flex;flex-wrap:wrap;gap:6px}
+.square{width:44px;height:44px;border-radius:8px;border:1px solid #b6cbdd;background:white;color:var(--navy);font-weight:650}
+.square.done{background:#e0f2ea;border-color:#7db9a4}
+.square.seen{background:#e4edfb;border-color:#96b1d0}
+.square.current{outline:2px solid var(--blue);outline-offset:1px}
+.legend{font-size:.9rem;color:var(--muted)}
+.summarygrid{display:grid;gap:8px;margin:18px 0}
+.sectionrow{justify-content:space-between;gap:15px;background:#f0f5fa;border-radius:8px;padding:8px 12px;font-size:.96rem}
+.resetactions{flex-wrap:wrap;gap:9px;margin-top:14px}
+.sparks{position:absolute;left:58%;width:0;height:0;pointer-events:none;z-index:2}
+.sparks i{position:absolute;left:0;top:0;width:12px;height:12px;background:var(--color);clip-path:polygon(50% 0,62% 36%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:pop 850ms ease-out forwards}
+@keyframes pop{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(80deg) scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}.sparks{display:none}}
+@media(min-width:1520px){:root{font-size:112.5%}}
+@media(max-width:900px){.frame{width:calc(100% - 36px)}.page{grid-template-columns:minmax(0,1fr) 222px;gap:15px}.side{padding:15px}.hero-art{flex-basis:120px}}
+@media(max-width:740px){.frame{width:calc(100% - 24px)}.mast .frame{min-height:58px}.logo{width:53%}.author{font-size:.76rem}.author strong{font-size:clamp(.88rem,3.8vw,1.12rem)}.hero .frame{min-height:95px;padding-block:15px}.hero-art{display:none}.page{grid-template-columns:1fr;padding-block:12px}.side{display:none}.mobilemenu{display:inline-flex}.phase{display:none}.qtop{margin-bottom:10px}.question{padding:17px}.mobilemenu{min-height:44px;padding:6px 10px;font-size:.9rem}.foot{margin-bottom:12px}.stim{margin-top:12px}.answers{margin-top:14px}.pick{min-height:54px}.tools{gap:6px}.action,.primary,.link{font-size:.94rem}.controls{margin-top:12px;padding-top:11px}.kicker{font-size:.75rem}}
+@media(max-width:490px){.answers{grid-template-columns:1fr;gap:7px}.pick{min-height:45px;padding:6px 10px}.letter{width:30px;height:30px}.tools{margin-top:12px}.question{padding:14px}.qtop{gap:4px}.logo{width:54%}.controls .action,.controls .link,.controls .primary{padding:8px 9px}.token{width:9px}.pack,.loose{padding:5px;gap:3px}.jetset{gap:8px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="frame">
+  <img class="logo" width="700" height="117" src="data:image/webp;base64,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" alt="ISC Carthage · Établissement partenaire de l’AEFE · Grandir en confiance">
+  <div class="author"><strong>Faicel Missaoui</strong><span>Mathématiques · Sixième</span></div>
+</div></header>
+<div class="hero"><div class="frame">
+  <div><p class="kicker">QFM · 40 questions</p><h1>Division euclidienne et divisibilité</h1></div>
+  <div class="hero-art" aria-hidden="true"><div class="divcard"><span>83</span><span>6</span><span>5</span><span>13</span></div></div>
+</div></div>
+<main class="frame page">
+  <section class="panel question" id="card" aria-labelledby="prompt">
+    <div class="qtop"><span class="qtag" id="number"></span><span class="phase" id="phase"></span><button class="action mobilemenu" data-index>Parcours</button></div>
+    <h2 id="prompt" tabindex="-1"></h2>
+    <div id="stimulus" class="stim" hidden></div>
+    <div id="options" class="answers" role="group" aria-labelledby="prompt"></div>
+    <div class="tools">
+      <button class="action hintbtn" id="hintButton" aria-controls="hint" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-2-3-3.3-3-7a6 6 0 0 1 12 0c0 3.7-3 5-3 7zM9.5 20h5M11 23h2"/></svg><span>Coup de pouce</span></button>
+      <button class="action" id="reveal" aria-controls="feedback">Afficher la réponse</button>
+    </div>
+    <div id="hint" class="hint" hidden><strong>Coup de pouce</strong><p id="hintText"></p></div>
+    <div id="spark" class="sparks" aria-hidden="true"></div>
+    <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+    <div class="controls"><button id="prev" class="link">Précédente</button><button id="next" class="primary">Suivante</button></div>
+  </section>
+  <section id="summary" class="panel question" aria-labelledby="summaryTitle" hidden>
+    <p class="qtag">Bilan du QFM</p><h2 id="summaryTitle" tabindex="-1">Ton parcours en 40 questions</h2>
+    <p id="summaryText"></p><div id="results" class="summarygrid"></div>
+    <div class="resetactions"><button id="resume" class="primary">Continuer</button><button class="action" data-index>Choisir une question</button><button id="restart" class="action">Recommencer</button></div>
+  </section>
+  <aside class="panel side" aria-label="Parcours et progression">
+    <div class="panelhead"><h2>Mon parcours</h2></div>
+    <div class="progressline"><span>Questions terminées</span><strong id="count"></strong></div><progress id="progress" max="40" value="0" aria-label="Questions terminées"></progress>
+    <nav id="topics" class="topiclist" aria-label="Les cinq séries"></nav>
+    <button class="action" data-index>Choisir une question</button>
+  </aside>
+</main>
+<footer class="frame foot"><details><summary>Repères du programme</summary><p>La division euclidienne par un entier de 1 à 99 et les problèmes de partage et de groupement relèvent du programme de sixième. Le QFM réinvestit les multiples, les diviseurs et les critères de 2, 5 et 10. Les critères de 3, 4 et 9 prolongent ce travail dans la progression de l’ISC.</p><p><a href="https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A">Programme de mathématiques du cycle 3</a> · <a href="https://eduscol.education.gouv.fr/sites/default/files/document/exemplesmiseenoeuvre6e-mathpdf-111549.pdf">Exemples de réussite en sixième (Éduscol)</a></p></details></footer>
+<dialog id="index" aria-labelledby="indexTitle"><div class="panelhead"><h2 id="indexTitle">Choisir une question</h2><form method="dialog"><button class="action">Fermer</button></form></div><p class="legend" id="indexCount"></p><div id="grid"></div><div class="resetactions"><button id="toSummary" class="primary">Voir mon bilan</button></div></dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Recommencer le QFM ?</h2><p>Les réponses et le bilan de ce parcours seront effacés sur cet appareil.</p><div class="resetactions"><form method="dialog"><button class="action" autofocus>Annuler</button></form><button class="primary" id="reset">Recommencer le QFM</button></div></dialog>
+<noscript><p class="frame">Active JavaScript pour afficher les questions interactives.</p></noscript>
+<script type="application/json" id="quizData">{"questions": [{"prompt": "Avec 17 jetons, combien de paquets complets de 5 peut-on former ?", "options": ["3 paquets", "2 paquets", "4 paquets", "5 paquets"], "key": 0, "hint": "Compte les groupes qui contiennent exactement 5 jetons. Mets de côté les jetons isolés.", "explanation": "Trois paquets utilisent 15 jetons. Il reste 2 jetons, trop peu pour former un quatrième paquet. On peut écrire 17 = 5 × 3 + 2.", "visual": "jetons", "traps": {}}, {"prompt": "Dans la division euclidienne de 29 par 4, quel est le dividende ?", "options": ["29", "4", "7", "1"], "key": 0, "hint": "Le dividende est le nombre que l’on partage ou que l’on regroupe.", "explanation": "On divise 29 par 4. Le dividende est 29, le diviseur est 4, le quotient est 7 et le reste vaut 1.", "visual": "29 = 4 × 7 + 1", "traps": {}}, {"prompt": "Dans la division euclidienne de 46 par 6, quel est le quotient ?", "options": ["4", "6", "8", "7"], "key": 3, "hint": "Avance de 6 en 6 jusqu’au dernier multiple de 6 inférieur ou égal à 46.", "explanation": "6 × 7 = 42 et 6 × 8 = 48. On peut prendre 7 groupes de 6. Le quotient est 7 et le reste est 4.", "visual": null, "traps": {}}, {"prompt": "On partage 47 cartes également entre 8 élèves. Chacun reçoit 5 cartes. Combien de cartes reste-t-il ?", "options": ["5 cartes", "8 cartes", "2 cartes", "7 cartes"], "key": 3, "hint": "Calcule le nombre de cartes distribuées aux 8 élèves, puis retranche-le de 47.", "explanation": "Les élèves reçoivent ensemble 8 × 5 = 40 cartes. Il en reste 47 − 40 = 7. Comme 7 \u003c 8, on ne peut plus donner une carte à chacun.", "visual": null, "traps": {}}, {"prompt": "Quel nombre peut être le reste d’une division euclidienne par 7 ?", "options": ["7", "8", "6", "14"], "key": 2, "hint": "Avec 7 objets restants, on pourrait former un groupe de plus.", "explanation": "Les restes possibles sont 0, 1, 2, 3, 4, 5 et 6. Le reste est toujours strictement inférieur au diviseur.", "visual": null, "traps": {"7": "Avec 7 objets, on peut encore constituer un groupe de 7."}}, {"prompt": "Quelle égalité donne le quotient et le reste de la division euclidienne de 53 par 7 ?", "options": ["53 = 7 × 6 + 11", "53 = 7 × 5 + 18", "53 = 7 × 7 + 4", "53 = 7 × 8 + 3"], "key": 2, "hint": "Vérifie l’égalité, puis compare le reste proposé à 7.", "explanation": "7 × 7 + 4 = 53 et 4 \u003c 7. Les écritures avec 11 et 18 donnent aussi 53, mais on peut encore former un groupe de 7.", "visual": null, "traps": {"53 = 7 × 6 + 11": "L’égalité est vraie. Avec les 11 objets restants, peux-tu encore former un groupe de 7 ?", "53 = 7 × 5 + 18": "L’égalité est vraie. Compare maintenant 18 au diviseur."}}, {"prompt": "On range 87 livres dans des cartons de 12. Combien de cartons peut-on remplir entièrement ?", "options": ["7 cartons", "8 cartons", "3 cartons", "6 cartons"], "key": 0, "hint": "Compare 12 × 7 et 12 × 8 au nombre de livres.", "explanation": "87 = 12 × 7 + 3. On remplit entièrement 7 cartons. Les 3 derniers livres ne remplissent pas un carton de plus.", "visual": null, "traps": {}}, {"prompt": "Pose la division euclidienne de 347 par 15. Quels sont le quotient et le reste ?", "options": ["Quotient 22, reste 17", "Quotient 23, reste 3", "Quotient 23, reste 2", "Quotient 24, reste 2"], "key": 2, "hint": "Dans 34 dizaines, prends 2 groupes de 15 dizaines. Il reste 4 dizaines. Abaisse le 7 et poursuis avec 47 unités.", "explanation": "Dans 34, on prend 2 fois 15, il reste 4. Dans 47, on prend 3 fois 15, il reste 2. Vérification : 347 = 15 × 23 + 2 et 2 \u003c 15.", "visual": null, "traps": {}}, {"prompt": "Quel nombre est un multiple de 6 ?", "options": ["32", "38", "46", "42"], "key": 3, "hint": "Cherche un nombre que tu peux écrire sous la forme 6 × un entier.", "explanation": "42 = 6 × 7. Donc 42 est un multiple de 6 et 6 est un diviseur de 42.", "visual": null, "traps": {}}, {"prompt": "Quel nombre est un diviseur de 35 ?", "options": ["6", "7", "8", "10"], "key": 1, "hint": "Peux-tu partager 35 objets en groupes de cette taille sans reste ?", "explanation": "35 = 7 × 5. Le partage en groupes de 7 est exact, donc 7 est un diviseur de 35.", "visual": null, "traps": {}}, {"prompt": "Avec l’égalité ci-dessous, quelle phrase est vraie ?", "options": ["8 est un multiple de 56.", "8 est un diviseur de 56.", "56 est un diviseur de 7.", "7 est un multiple de 56."], "key": 1, "hint": "Pars du produit de deux entiers. Chacun des facteurs est un diviseur du produit.", "explanation": "Comme 56 = 8 × 7, les nombres 8 et 7 divisent 56. On peut aussi dire que 56 est un multiple de 8 et de 7.", "visual": "56 = 8 × 7", "traps": {}}, {"prompt": "Si 9 est un diviseur de 72, quel est le reste de la division euclidienne de 72 par 9 ?", "options": ["0", "8", "9", "1"], "key": 0, "hint": "Dire que 9 divise 72 signifie qu’un certain nombre de groupes de 9 utilisent exactement les 72 unités.", "explanation": "72 = 9 × 8 + 0. Le quotient est 8 et le reste est nul. C’est ce reste nul qui caractérise la divisibilité.", "visual": null, "traps": {"8": "8 indique le nombre de groupes de 9. La question porte sur ce qui reste."}}, {"prompt": "Quel est le plus petit multiple de 7 strictement supérieur à 50 ?", "options": ["49", "63", "56", "51"], "key": 2, "hint": "Pars de 7 × 7, puis passe au multiple suivant.", "explanation": "7 × 7 = 49 et 7 × 8 = 56. Ces deux multiples consécutifs encadrent 50. Le premier qui dépasse 50 est 56.", "visual": null, "traps": {}}, {"prompt": "Quelle liste contient tous les diviseurs positifs de 18 ?", "options": ["1, 2, 3, 6, 9, 18", "2, 3, 6, 9", "1, 2, 3, 6, 18", "1, 2, 3, 6, 9, 12, 18"], "key": 0, "hint": "Forme les paires de facteurs dont le produit vaut 18, en commençant par 1 × 18.", "explanation": "Les paires sont 1 × 18, 2 × 9 et 3 × 6. Elles donnent les six diviseurs positifs de 18.", "visual": null, "traps": {}}, {"prompt": "Quel nombre est à la fois un diviseur de 18 et un diviseur de 24 ?", "options": ["8", "9", "12", "6"], "key": 3, "hint": "Cherche, parmi les réponses, une taille de groupe qui convient aux deux collections sans laisser de reste.", "explanation": "18 = 6 × 3 et 24 = 6 × 4. Ainsi, 6 est un diviseur commun à 18 et à 24.", "visual": null, "traps": {}}, {"prompt": "Quelle égalité prouve que 0 est un multiple de 7 ?", "options": ["7 = 7 × 1", "0 = 7 − 7", "7 = 0 + 7", "0 = 7 × 0"], "key": 3, "hint": "Pour prouver qu’un nombre est multiple de 7, écris ce nombre comme le produit de 7 par un entier.", "explanation": "Prendre zéro groupe de 7 donne 0. L’égalité 0 = 7 × 0 montre que 0 est un multiple de 7.", "visual": null, "traps": {}}, {"prompt": "Lequel de ces nombres est divisible par 2 ?", "options": ["1 348", "1 483", "1 843", "1 385"], "key": 0, "hint": "Regarde uniquement le chiffre des unités. Est-il pair ?", "explanation": "1 348 se termine par 8, un chiffre pair. Un entier est divisible par 2 si son chiffre des unités est 0, 2, 4, 6 ou 8.", "visual": null, "traps": {}}, {"prompt": "Lequel de ces nombres est divisible par 5 ?", "options": ["2 571", "2 751", "2 715", "2 157"], "key": 2, "hint": "Pour faire des paquets de 5 sans reste, quelles terminaisons observes-tu dans la table de 5 ?", "explanation": "2 715 se termine par 5. Les multiples de 5 ont 0 ou 5 comme chiffre des unités.", "visual": null, "traps": {}}, {"prompt": "Lequel de ces nombres est divisible par 10 ?", "options": ["4 203", "4 320", "4 302", "4 325"], "key": 1, "hint": "Observe le chiffre des unités des nombres 10, 20, 30…", "explanation": "4 320 a 0 unité. On peut l’écrire 10 × 432. Tout entier qui se termine par 0 est divisible par 10.", "visual": null, "traps": {}}, {"prompt": "Parmi 2, 5 et 10, quels nombres divisent 735 ?", "options": ["5 seulement", "2 et 5", "5 et 10", "2, 5 et 10"], "key": 0, "hint": "Regarde le dernier chiffre. Est-il pair ? Vaut-il 0 ou 5 ? Vaut-il 0 ?", "explanation": "735 se termine par 5. Il est divisible par 5. Son chiffre des unités est impair et différent de 0, donc 2 et 10 ne le divisent pas.", "visual": null, "traps": {}}, {"prompt": "Quel chiffre peut remplacer le carré pour que le nombre soit divisible à la fois par 2 et par 5 ?", "options": ["2", "0", "5", "8"], "key": 1, "hint": "Parmi les deux terminaisons des multiples de 5, laquelle est paire ?", "explanation": "Un multiple de 5 se termine par 0 ou 5. Seul 0 est pair. Le nombre obtenu est 460, qui est aussi divisible par 10.", "visual": "46□", "traps": {}}, {"prompt": "Quelle affirmation est vraie pour tous les nombres entiers naturels ?", "options": ["Tout multiple de 10 est un multiple de 5.", "Tout multiple de 5 est un multiple de 10.", "Tout multiple de 2 est un multiple de 10.", "Tout multiple de 5 est un multiple de 2."], "key": 0, "hint": "Regarde comment se termine chaque multiple de 10, puis applique le critère de 5.", "explanation": "Un multiple de 10 se termine par 0. Cette terminaison suffit pour être un multiple de 5. En revanche, 15 est multiple de 5 sans être multiple de 10.", "visual": null, "traps": {}}, {"prompt": "Pour décider si 231 est divisible par 3, quel calcul permet d’appliquer le critère de 3 ?", "options": ["2 × 3 × 1", "2 + 3 + 1", "3 + 1", "231 − 1"], "key": 1, "hint": "Pour appliquer le critère de 3, additionne tous les chiffres du nombre.", "explanation": "2 + 3 + 1 = 6, et 6 est un multiple de 3. Donc 231 est divisible par 3.", "visual": null, "traps": {}}, {"prompt": "Quel nombre est divisible par 3 ?", "options": ["4 124", "4 125", "4 126", "4 121"], "key": 1, "hint": "Additionne les chiffres de chaque nombre. Cherche une somme dans la table de 3.", "explanation": "Pour 4 125, la somme vaut 4 + 1 + 2 + 5 = 12. Les autres sommes valent 11, 13 et 8. Seule 12 est multiple de 3.", "visual": null, "traps": {}}, {"prompt": "Quel nombre est divisible par 9 ?", "options": ["4 512", "4 571", "4 513", "4 572"], "key": 3, "hint": "Avec 9, on additionne aussi les chiffres. Cherche une somme égale à 9, 18, 27…", "explanation": "4 + 5 + 7 + 2 = 18. Comme 18 = 9 × 2, 4 572 est divisible par 9. Une somme égale à 18 convient aussi bien qu’une somme égale à 9.", "visual": null, "traps": {}}, {"prompt": "Parmi 3 et 9, quels nombres divisent 312 ?", "options": ["9 seulement", "3 et 9", "Aucun des deux", "3 seulement"], "key": 3, "hint": "Calcule la somme des chiffres et teste-la successivement avec 3 et avec 9.", "explanation": "3 + 1 + 2 = 6. Or 6 est divisible par 3 et ne l’est pas par 9. Ainsi, 312 est divisible par 3 seulement.", "visual": null, "traps": {}}, {"prompt": "Pour tester la divisibilité de 1 316 par 4, quel nombre formé par ses deux derniers chiffres faut-il examiner ?", "options": ["13", "31", "16", "6"], "key": 2, "hint": "Prends le chiffre des dizaines, puis celui des unités, dans cet ordre.", "explanation": "Les deux derniers chiffres forment 16. Comme 16 = 4 × 4, 1 316 est divisible par 4. En effet, les 1 300 unités précédentes forment aussi un multiple de 4.", "visual": null, "traps": {}}, {"prompt": "Lequel de ces nombres est divisible par 4 ?", "options": ["1 422", "1 442", "1 462", "1 432"], "key": 3, "hint": "Tous se terminent par 2. Compare maintenant 32, 22, 42 et 62 aux multiples de 4.", "explanation": "32 = 4 × 8. Les nombres 22, 42 et 62 laissent chacun un reste de 2 lorsqu’on les divise par 4. Seul 1 432 convient.", "visual": null, "traps": {}}, {"prompt": "Quel chiffre doit remplacer le carré pour que le nombre soit divisible par 9 ?", "options": ["3", "5", "6", "9"], "key": 1, "hint": "Les deux chiffres connus ont pour somme 4. Quel chiffre permet d’atteindre un multiple de 9 ?", "explanation": "3 + 5 + 1 = 9, donc 351 est divisible par 9. Parmi les sommes possibles, de 4 à 13, le seul multiple de 9 est 9.", "visual": "3□1", "traps": {}}, {"prompt": "Pourquoi suffit-il d’examiner les deux derniers chiffres pour tester la divisibilité de 2 748 par 4 ?", "options": ["Le chiffre 8 est pair.", "2 + 7 + 4 + 8 est impair.", "2 700 est déjà divisible par 4.", "Le chiffre 4 apparaît dans le nombre."], "key": 2, "hint": "Une centaine vaut 4 × 25. Pense aux 27 centaines du nombre.", "explanation": "2 700 = 27 × 100 et 100 = 4 × 25. Les 27 centaines sont divisibles par 4. Il suffit donc de tester 48, qui vaut 4 × 12.", "visual": "2 748 = 2 700 + 48", "traps": {}}, {"prompt": "Une sortie réunit 158 élèves. Chaque minibus accueille au plus 15 élèves. Combien de minibus faut-il au minimum pour que tous aient une place ?", "options": ["10 minibus", "8 minibus", "12 minibus", "11 minibus"], "key": 3, "hint": "Dix minibus accueillent 150 élèves. Où s’installent les élèves restants ?", "explanation": "158 = 15 × 10 + 8. Dix minibus sont pleins et les 8 autres élèves montent dans un onzième minibus.", "visual": null, "traps": {"10 minibus": "Dix minibus offrent 150 places. Vérifie que chacun des 158 élèves a une place."}}, {"prompt": "Avec 158 perles, on fabrique des bracelets de 15 perles chacun. Combien de bracelets complets peut-on fabriquer au maximum ?", "options": ["10 bracelets", "11 bracelets", "8 bracelets", "9 bracelets"], "key": 0, "hint": "Écris la division de 158 par 15. Le reste permet-il de terminer un bracelet de plus ?", "explanation": "158 = 15 × 10 + 8. On fabrique 10 bracelets complets. Les 8 perles restantes ne suffisent pas pour en terminer un onzième.", "visual": null, "traps": {}}, {"prompt": "Nour propose un quotient de 18 et un reste de 17 pour la division de 233 par 12. Quelle correction faut-il faire ?", "options": ["Quotient 18, reste 5", "Quotient 19, reste 5", "Quotient 19, reste 17", "Quotient 17, reste 18"], "key": 1, "hint": "Dans le reste de 17, forme un groupe de 12 de plus. Combien reste-t-il alors ?", "explanation": "233 = 12 × 18 + 17. Comme 17 = 12 + 5, on obtient 233 = 12 × 19 + 5, avec 5 \u003c 12.", "visual": null, "traps": {}}, {"prompt": "Parmi ces nombres, lequel est divisible à la fois par 4 et par 9 ?", "options": ["2 754", "2 716", "2 736", "2 735"], "key": 2, "hint": "Commence par tester les deux derniers chiffres, puis additionne tous les chiffres des nombres encore possibles.", "explanation": "36 est divisible par 4 et 2 + 7 + 3 + 6 = 18 est divisible par 9. Ainsi, 2 736 vérifie les deux conditions.", "visual": null, "traps": {}}, {"prompt": "Un entier est strictement compris entre 80 et 110. Il est divisible par 5 et par 9. Quel est cet entier ?", "options": ["85", "99", "90", "105"], "key": 2, "hint": "Écris les multiples de 9 situés entre 80 et 110, puis examine leur chiffre des unités.", "explanation": "Les multiples de 9 dans cet intervalle sont 81, 90, 99 et 108. Seul 90 se termine par 0 ou 5.", "visual": null, "traps": {}}, {"prompt": "Un club prépare des lots de cartes tous identiques, avec 24 cartes bleues et 36 cartes jaunes. Il utilise toutes les cartes. Quel est le plus grand nombre de lots possible ?", "options": ["12 lots", "6 lots", "18 lots", "24 lots"], "key": 0, "hint": "Le nombre de lots doit diviser 24 et 36. Liste les diviseurs de 24 et teste les plus grands.", "explanation": "Les diviseurs positifs communs à 24 et 36 sont 1, 2, 3, 4, 6 et 12. Avec 12 lots, chacun reçoit 2 cartes bleues et 3 jaunes.", "visual": null, "traps": {}}, {"prompt": "Parmi ces chiffres, lequel peut remplacer le carré pour que le nombre soit divisible à la fois par 4 et par 3 ?", "options": ["0", "4", "2", "8"], "key": 2, "hint": "Teste les deux derniers chiffres, puis la somme de tous les chiffres. Les deux conditions doivent être vérifiées.", "explanation": "Avec 2, on obtient 432. Ses deux derniers chiffres forment 32, divisible par 4, et 4 + 3 + 2 = 9 est divisible par 3.", "visual": "43□", "traps": {}}, {"prompt": "Quel est le plus petit entier strictement supérieur à 100 qui laisse un reste de 2 quand on le divise par 5 et aussi quand on le divise par 4 ?", "options": ["104", "102", "107", "122"], "key": 1, "hint": "Si tu retires 2 au nombre cherché, tu dois obtenir un multiple commun à 4 et à 5.", "explanation": "100 est divisible par 4 et par 5. Donc 102 laisse 2 dans les deux divisions. Le seul entier entre 100 et 102 est 101, qui laisse 1 dans chacune.", "visual": null, "traps": {"122": "122 vérifie bien les deux restes. Peux-tu trouver un nombre plus petit qui les vérifie aussi ?"}}, {"prompt": "Deux signaux s’allument ensemble, puis l’un s’allume toutes les 12 secondes et l’autre toutes les 18 secondes. Après combien de secondes s’allumeront-ils ensemble pour la première fois ?", "options": ["6 secondes", "30 secondes", "72 secondes", "36 secondes"], "key": 3, "hint": "Liste les premiers multiples positifs de 12 et de 18 et cherche la première valeur commune.", "explanation": "Le premier signal s’allume après 12, 24, 36 secondes… Le second après 18, 36 secondes… Ils se retrouvent pour la première fois après 36 secondes.", "visual": null, "traps": {}}, {"prompt": "Un élève cherche un code entre 400 et 499 qui soit divisible par 4, par 5 et par 9. Quelle réponse peux-tu lui donner ?", "options": ["Le code est 420.", "Aucun code ne convient.", "Le code est 450.", "Le code est 480."], "key": 1, "hint": "Un multiple de 5 divisible par 4 est pair : il se termine donc par 0. Liste les multiples de 20 dans la centaine, puis teste 9.", "explanation": "Les multiples communs de 4 et 5 dans cette centaine sont 400, 420, 440, 460 et 480. Leurs sommes de chiffres sont 4, 6, 8, 10 et 12 : aucune n’est multiple de 9. Il n’existe donc aucun code satisfaisant les trois indices.", "visual": null, "traps": {}}], "chapters": [["Quotient et reste", "Division euclidienne", 1, 8], ["Multiples et diviseurs", "Multiples et diviseurs", 9, 16], ["Critères de 2, 5 et 10", "Les critères de 2, 5 et 10", 17, 22], ["Explorer 3, 4 et 9", "Les critères de 3, 4 et 9", 23, 30], ["Les dix défis", "Les dix défis", 31, 40]]}</script>
+<script>'use strict';
+const {questions, chapters} = JSON.parse(document.getElementById('quizData').textContent);
+const $ = id => document.getElementById(id);
+const storageKey = 'isc-qfm-division-divisibilite-40-v1';
+const total = questions.length;
+function fresh() {
+  return {position:0, summary:false, answers:questions.map(() => ({wrong:[], hint:false, status:'open'}))};
+}
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && Number.isInteger(saved.position) && saved.position >= 0 && saved.position < total &&
+        Array.isArray(saved.answers) && saved.answers.length === total &&
+        saved.answers.every(a => a && Array.isArray(a.wrong) && a.wrong.every(i => Number.isInteger(i) && i >= 0 && i < 4) &&
+          ['open','solved','shown'].includes(a.status))) return saved;
+  } catch {}
+  return fresh();
+}
+let state = restore();
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+}
+function element(tag, cls, str) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (str !== undefined) el.textContent = str;
+  return el;
+}
+function currentChapter() {
+  return chapters.findIndex(([, , start, end]) => state.position + 1 >= start && state.position + 1 <= end);
+}
+function doneCount() { return state.answers.filter(a => a.status !== 'open').length; }
+function drawTopics() {
+  const done = doneCount();
+  $('count').textContent = done + ' / ' + total;
+  $('progress').value = done;
+  $('topics').replaceChildren();
+  chapters.forEach(([name, , start, end], c) => {
+    const active = !state.summary && currentChapter() === c;
+    const button = element('button', 'topic' + (active ? ' current' : ''));
+    if (active) button.setAttribute('aria-current','step');
+    const intro = element('span');
+    intro.append(element('strong','',name), element('small','','Questions ' + start + ' à ' + end));
+    button.append(element('span','badge',String(c + 1)), intro);
+    button.onclick = () => go(start - 1);
+    $('topics').append(button);
+  });
+}
+function drawVisual(visual) {
+  const host = $('stimulus');
+  host.replaceChildren();
+  host.hidden = !visual;
+  if (!visual) return;
+  if (visual !== 'jetons') { host.textContent = visual; return; }
+  const set = element('div','jetset');
+  set.setAttribute('role','img');
+  set.setAttribute('aria-label','17 jetons rangés par groupes de 5. Les jetons restants sont isolés.');
+  for (const size of [5,5,5,2]) {
+    const pack = element('span',size === 5 ? 'pack' : 'loose');
+    for (let n=0;n<size;n++) pack.append(element('i','token'));
+    set.append(pack);
+  }
+  host.append(set);
+}
+function drawFeedback(q,a) {
+  const host = $('feedback');
+  host.replaceChildren();
+  host.className = '';
+  let title, message, style;
+  if (a.status === 'solved') {
+    title = 'Bravo !'; message = q.explanation; style = 'success';
+  } else if (a.status === 'shown') {
+    title = 'Réponse : ' + q.options[q.key]; message = q.explanation; style = 'solution';
+  } else if (a.wrong.length) {
+    title = 'Essaie encore.'; message = q.traps[q.options[a.wrong[a.wrong.length - 1]]] || q.hint; style = 'retry';
+  } else return;
+  host.className = 'feedback ' + style;
+  host.append(element('strong','',title), element('p','',message));
+}
+function drawAnswers() {
+  const q = questions[state.position], a = state.answers[state.position];
+  $('options').replaceChildren();
+  q.options.forEach((answer,i) => {
+    const button = element('button','pick');
+    const right = a.status !== 'open' && i === q.key;
+    const wrong = a.wrong.includes(i);
+    button.classList.toggle('right',right);
+    button.classList.toggle('wrong',wrong);
+    button.disabled = a.status !== 'open' || wrong;
+    const letter = element('span','letter',right ? '✓' : wrong ? '×' : 'ABCD'[i]);
+    letter.setAttribute('aria-hidden','true');
+    button.setAttribute('aria-label',(right ? 'Réponse correcte. ' : wrong ? 'Réponse incorrecte. ' : '') + answer);
+    button.append(letter,element('span','',answer));
+    button.onclick = () => check(i);
+    $('options').append(button);
+  });
+  $('hint').hidden = !a.hint;
+  $('hintText').textContent = q.hint;
+  $('hintButton').setAttribute('aria-expanded',String(!!a.hint));
+  $('reveal').hidden = a.status !== 'open';
+  drawFeedback(q,a);
+}
+function paint() {
+  $('card').hidden = !!state.summary;
+  $('summary').hidden = !state.summary;
+  drawTopics();
+  if (state.summary) { drawSummary(); return; }
+  const q = questions[state.position], chapter = chapters[currentChapter()];
+  $('number').textContent = 'Question ' + (state.position + 1) + ' / ' + total;
+  $('phase').textContent = chapter[1];
+  $('prompt').textContent = q.prompt;
+  $('prev').disabled = state.position === 0;
+  $('next').textContent = state.position === total - 1 ? 'Voir mon bilan' : 'Suivante';
+  $('spark').replaceChildren();
+  drawVisual(q.visual);
+  drawAnswers();
+}
+function focusHeading(id) {
+  const heading = $(id);
+  heading.focus({preventScroll:true});
+  const card = heading.closest('section');
+  const top = card.getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight * .5) card.scrollIntoView({block:'start'});
+}
+function go(position) {
+  if (position < 0 || position >= total) return;
+  state.position = position; state.summary = false;
+  save(); paint(); focusHeading('prompt');
+}
+function celebrate() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const host = $('spark'); host.replaceChildren();
+  for (let i=0;i<18;i++) {
+    const particle = element('i');
+    const angle = Math.PI * 2 * i / 18;
+    const radius = 32 + Math.random() * 66;
+    particle.style.setProperty('--x',Math.cos(angle) * radius + 'px');
+    particle.style.setProperty('--y',(Math.sin(angle) * radius - 25) + 'px');
+    particle.style.setProperty('--color',['#e2a51d','#148caf','#198964','#edae3a'][i % 4]);
+    particle.addEventListener('animationend',() => particle.remove(),{once:true});
+    host.append(particle);
+  }
+}
+function check(i) {
+  const q = questions[state.position], a = state.answers[state.position];
+  if (a.status !== 'open' || a.wrong.includes(i)) return;
+  const right = i === q.key;
+  if (right) a.status = 'solved'; else a.wrong.push(i);
+  save(); drawAnswers(); drawTopics();
+  if (right) celebrate();
+  const target = right ? $('next') : $('options').querySelector('button:not(:disabled)');
+  if (target) target.focus({preventScroll:true});
+  const feedback = $('feedback');
+  if (feedback.getBoundingClientRect().bottom > window.innerHeight) feedback.scrollIntoView({block:'nearest'});
+}
+$('hintButton').onclick = () => {
+  const a = state.answers[state.position]; a.hint = !a.hint;
+  save(); $('hint').hidden = !a.hint; $('hintButton').setAttribute('aria-expanded',String(a.hint));
+  if (a.hint) $('hint').scrollIntoView({block:'nearest'});
+};
+$('reveal').onclick = () => {
+  const a = state.answers[state.position];
+  if (a.status !== 'open') return;
+  a.status = 'shown'; save(); drawAnswers(); drawTopics();
+  $('next').focus({preventScroll:true}); $('feedback').scrollIntoView({block:'nearest'});
+};
+function showSummary() {
+  state.summary = true; save(); paint(); focusHeading('summaryTitle');
+}
+function drawSummary() {
+  const done = doneCount();
+  const first = state.answers.filter(a => a.status === 'solved' && !a.wrong.length).length;
+  const solved = state.answers.filter(a => a.status === 'solved').length;
+  $('summaryText').textContent = done === total ? 'Tu as terminé les 40 questions.' : done + ' question' + (done > 1 ? 's terminées' : ' terminée') + ' sur ' + total + '.';
+  const rows = [['Réussies au premier essai',first],['Réussies après un nouvel essai',solved - first],
+    ['Réponses affichées',done - solved],['À terminer',total - done]];
+  $('results').replaceChildren();
+  for (const [label,count] of rows) {
+    const row = element('div','sectionrow');
+    row.append(element('span','',label),element('strong','',String(count)));
+    $('results').append(row);
+  }
+  $('resume').textContent = done === total ? 'Revoir mes réponses' : 'Continuer le QFM';
+}
+function openIndex() {
+  const grid = $('grid'); grid.replaceChildren();
+  $('indexCount').textContent = doneCount() + ' / ' + total + ' questions terminées.';
+  chapters.forEach(([name,,start,end],c) => {
+    grid.append(element('h3','',(c+1) + '. ' + name));
+    const group = element('div','squares');
+    for (let i=start-1;i<end;i++) {
+      const a=state.answers[i];
+      const button=element('button','square',String(i+1));
+      const outcome=a.status === 'solved' ? 'réussie' : a.status === 'shown' ? 'réponse affichée' : 'à terminer';
+      button.classList.toggle('done',a.status==='solved');
+      button.classList.toggle('seen',a.status==='shown');
+      button.classList.toggle('current',i===state.position && !state.summary);
+      button.title=outcome;
+      button.setAttribute('aria-label','Question ' + (i+1) + ', ' + outcome);
+      button.onclick=() => { $('index').close(); go(i); };
+      group.append(button);
+    }
+    grid.append(group);
+  });
+  $('index').showModal();
+}
+document.querySelectorAll('[data-index]').forEach(b => b.onclick=openIndex);
+$('prev').onclick=() => go(state.position - 1);
+$('next').onclick=() => state.position === total - 1 ? showSummary() : go(state.position + 1);
+$('toSummary').onclick=() => { $('index').close(); showSummary(); };
+$('resume').onclick=() => {
+  const open = state.answers.findIndex(a => a.status==='open');
+  go(open < 0 ? 0 : open);
+};
+$('restart').onclick=() => $('confirm').showModal();
+$('reset').onclick=() => { $('confirm').close(); state=fresh(); go(0); };
+paint();
+</script>
+</body>
+</html>
