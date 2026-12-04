@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.480 --> 00:00:05.420
+Dans le cube d’arête 1, regarde la droite (AG), puis la droite (IJ).
+
+00:00:05.800 --> 00:00:11.473
+Leurs tracés se croisent sur l’écran. Est-ce suffisant pour affirmer que les droites se coupent dans l’espace ?
+
+00:00:13.333 --> 00:00:16.893
+Faisons tourner le même cube, sans déplacer aucun de ses points.
+
+00:00:17.273 --> 00:00:26.118
+Sous cet angle, les deux tracés sont séparés. La perspective suggère une réponse. Pour la démontrer, cherchons un point commun par le calcul.
+
+00:00:27.978 --> 00:00:35.862
+A est l’origine. Les directions de A vers B, de A vers D et de A vers E donnent, dans cet ordre, l’abscisse, l’ordonnée et la cote.
+
+00:00:36.242 --> 00:00:42.984
+Pour aller de A à G, on avance d’une unité dans chacune de ces trois directions. G a donc pour coordonnées un, un, un.
+
+00:00:44.844 --> 00:00:51.804
+I est le milieu de l’arête de E à F. On reste sur la face du haut, à la cote un. Seule l’abscisse avance de zéro à un demi.
+
+00:00:52.184 --> 00:00:59.024
+J est le milieu de l’arête verticale de C à G. Son abscisse et son ordonnée valent un. Sa cote vaut un demi.
+
+00:01:00.884 --> 00:01:08.448
+Un vecteur décrit un déplacement. Pour le vecteur allant de I à J, on soustrait à chaque coordonnée de J la coordonnée correspondante de I.
+
+00:01:08.828 --> 00:01:17.596
+On avance d’un demi selon la première direction, puis d’une unité selon la deuxième. On descend d’un demi selon la troisième. C’est le sens du signe moins.
+
+00:01:19.456 --> 00:01:24.954
+La droite verte a pour vecteur directeur le vecteur allant de A à G, de coordonnées un, un, un.
+
+00:01:25.334 --> 00:01:35.098
+Pour obtenir les trois coordonnées du vecteur orange, il faudrait multiplier un, un, un par un même nombre. C’est impossible. Les droites ne sont donc pas parallèles.
+
+00:01:36.958 --> 00:01:45.208
+Sur la droite verte, partons de A. Le paramètre t multiplie le vecteur directeur. Les trois coordonnées du point obtenu sont toutes égales à t.
+
+00:01:45.588 --> 00:01:54.120
+Sur la droite orange, partons de I et suivons son vecteur directeur avec un autre paramètre, s. Chaque paramètre peut prendre toute valeur réelle.
+
+00:01:55.980 --> 00:02:01.341
+Si les deux points coïncident, leurs abscisses, leurs ordonnées et leurs cotes doivent être égales en même temps.
+
+00:02:01.721 --> 00:02:12.049
+Commençons par les ordonnées : t est égal à s. Avec les abscisses, on obtient alors s égal à un demi plus la moitié de s. Donc, s et t valent nécessairement un.
+
+00:02:14.709 --> 00:02:19.568
+Pour t égal à un, on arrive au sommet G. Pour s égal à un, on arrive au point J.
+
+00:02:19.948 --> 00:02:29.944
+Les deux points ont bien la même abscisse et la même ordonnée. Mais G est à la cote un, et J, à la cote un demi. Il manque une demi-unité de hauteur pour qu’ils coïncident.
+
+00:02:31.804 --> 00:02:37.516
+Le seul couple de paramètres possible échoue sur la troisième coordonnée. Il n’y a donc aucun point commun.
+
+00:02:37.896 --> 00:02:47.364
+Deux droites d’un même plan sont parallèles ou sécantes. Ici, aucune de ces situations ne se produit. Les droites passant par A et G et par I et J sont non coplanaires.

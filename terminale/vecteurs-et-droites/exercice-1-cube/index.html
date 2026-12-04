@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142f43"><meta name="description" content="Une animation en perspective, commentée en français, pour étudier les vecteurs et les droites (AG) et (IJ) dans un cube.">
+<title>Les droites du cube · Faicel Missaoui</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#152f43;font-family:"Open Sans",system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:clamp(17px,4vw,48px)}header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #b6c7c8;padding-bottom:14px;font-size:clamp(.81rem,2vw,1rem);color:#36596b}h1{font-size:clamp(1.8rem,5vw,3.7rem);line-height:1.09;letter-spacing:-.04em;margin:26px 0 11px}p{font-size:clamp(.95rem,2vw,1.14rem);line-height:1.5;margin:0 0 20px}video{display:block;width:100%;aspect-ratio:16/9;background:#142f43;border-radius:10px}h2{font-size:1.1rem;margin:24px 0 10px}nav{display:flex;flex-wrap:wrap;gap:8px}button,a{font:inherit}button{background:white;color:#183746;border:1px solid #a4b9b7;border-radius:6px;padding:10px 13px;cursor:pointer;font-weight:600}button span{font-variant-numeric:tabular-nums;color:#006762;margin-right:6px}button:hover,button:focus-visible{background:#e6f1ef}a{color:#006762;font-weight:650;text-underline-offset:.18em}.download{margin:21px 0 5px}video::cue{font-family:system-ui,sans-serif}@media(max-width:520px){main{padding:17px 11px}button{font-size:.86rem;padding:10px}}
+</style></head>
+<body><main>
+<header><span>Terminale spécialité · Exercice 1</span><strong>Faicel Missaoui</strong></header>
+<h1>Les droites du cube</h1>
+<p>Les tracés de (AG) et de (IJ) se croisent sur le dessin. Les deux droites se rencontrent-elles dans l’espace ?</p>
+<video id="film" controls playsinline preload="metadata" poster="apercu.jpg" aria-label="Les droites du cube, vidéo commentée en français">
+<source src="droites-du-cube.mp4" type="video/mp4">
+<track kind="captions" src="sous-titres.vtt" srclang="fr" label="Français">
+<a href="droites-du-cube.mp4">Ouvrir la vidéo MP4</a></video>
+<h2>Revoir un passage</h2>
+<nav aria-label="Chapitres de la vidéo"><button type="button" data-start="0.00"><span>0:00</span>La perspective</button>
+<button type="button" data-start="27.50"><span>0:27</span>Le repère et les milieux</button>
+<button type="button" data-start="60.40"><span>1:00</span>Les vecteurs</button>
+<button type="button" data-start="96.48"><span>1:36</span>Les paramètres</button>
+<button type="button" data-start="134.23"><span>2:14</span>La vérification</button></nav>
+<p class="download"><a href="droites-du-cube.mp4" download="Exercice_1_Droites_du_cube_Faicel_Missaoui.mp4">Télécharger la vidéo MP4</a></p>
+</main><script>
+const film=document.getElementById('film');
+for(const button of document.querySelectorAll('button[data-start]')) {
+ button.addEventListener('click',()=>{
+   const go=()=>{film.currentTime=Number(button.dataset.start);film.play().catch(()=>{});};
+   if(film.readyState>=1){go();}else{film.addEventListener('loadedmetadata',go,{once:true});film.load();}
+ });
+}
+</script></body></html>
