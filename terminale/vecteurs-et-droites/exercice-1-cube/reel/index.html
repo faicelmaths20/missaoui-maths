@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1017">
+<title>Les droites du cube · Faicel Missaoui</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1017;color:#f1f0e6;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:900px;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(200px,380px) minmax(240px,1fr);gap:36px;align-items:start}video.main{width:100%;aspect-ratio:9/16;display:block;border-radius:12px;background:#080b12}header{font:600 .85rem system-ui;color:#9cd9b1;letter-spacing:.04em}h1{font:400 clamp(1.8rem,4vw,3rem)/1.08 Georgia,serif;margin:14px 0}p{margin:12px 0 18px}details{border-top:1px solid #34444a;margin-top:22px;padding-top:14px}summary{cursor:pointer;font-weight:650}button,a.download{display:inline-block;background:#a2dfb8;color:#102117;border:0;border-radius:6px;padding:10px 15px;text-decoration:none;font:600 1rem system-ui;cursor:pointer;margin:5px 5px 5px 0}button:disabled{opacity:.5;cursor:default}a{color:#a6ceff;text-underline-offset:.15em}a.download[hidden],button[hidden],[hidden]{display:none!important}.note{font-size:.88rem;color:#bec8ce}#result video,#result audio{width:100%;max-height:65vh;margin:12px 0}#status{color:#bfe6d1;min-height:1.4em;font-size:.93rem}@media(max-width:640px){main{display:flex;flex-direction:column;padding:12px 16px 26px;gap:15px}video.main{max-height:72svh;max-width:100%;width:auto;align-self:center}.info{width:100%}h1{margin:8px 0}.note{line-height:1.4}} 
+</style></head><body>
+<main><video class="main" id="film" controls muted playsinline preload="metadata" poster="apercu.jpg" aria-label="Animation verticale de l’exercice 1"><source src="cube-vertical.mp4" type="video/mp4"></video>
+<section class="info"><header>Terminale spécialité · Faicel Missaoui</header><h1>Les droites du cube</h1>
+<p>Les tracés de (AG) et de (IJ) se croisent sur le dessin. En est-il de même dans l’espace&nbsp;?</p>
+<p><a href="cube-vertical.mp4" download="Reel_Cube_Faicel_Missaoui.mp4">Télécharger l’animation muette</a></p>
+<details id="studio"><summary>Enregistrer ma voix</summary>
+<p class="note">Le micro s’active à votre demande. La prise reste sur votre appareil. Au terme du film, vous pourrez l’écouter et la télécharger.</p>
+<button id="start" type="button">Commencer une prise</button><button id="stop" type="button" hidden>Terminer ma narration</button>
+<p id="status" role="status" aria-live="polite"></p><div id="result"></div>
+</details>
+<details><summary>Texte à lire ou à adapter</summary>
+<p>Sur le dessin, les droites (AG) et (IJ) semblent se couper. Faisons tourner le cube. Sous ce nouvel angle, leurs tracés se séparent. Pour savoir ce qui se passe dans l’espace, vérifions par le calcul.</p>
+<p>I est le milieu de [EF] et J celui de [CG]. Pour aller de I à J, on avance d’un demi selon AB, puis d’une unité selon AD, et on descend d’un demi selon AE. Le vecteur AG, lui, a trois coordonnées égales à un. Les deux vecteurs ne sont donc pas colinéaires.</p>
+<p>Cherchons maintenant un point commun. L’égalité des ordonnées donne t égal à s. Avec les abscisses, on trouve que les deux paramètres valent un. Sur la première droite, on arrive alors en G. Sur la seconde, on arrive en J. Regardez leurs hauteurs : un pour G, un demi pour J. Ce sont deux points distincts. Les droites ne sont ni parallèles ni sécantes. Elles sont donc non coplanaires.</p>
+</details></section></main>
+<script>
+const film=document.getElementById('film'),start=document.getElementById('start'),stop=document.getElementById('stop'),statusLine=document.getElementById('status'),result=document.getElementById('result');
+let rec=null,mic=null,canvasStream=null,drawTick=0,takeUrl='',lastMode='',wake=null;
+function msg(s){statusLine.textContent=s}
+function release(){cancelAnimationFrame(drawTick);for(const stream of [mic,canvasStream]){if(stream)for(const tr of stream.getTracks())tr.stop()}mic=null;canvasStream=null;film.controls=true;start.disabled=false;stop.hidden=true;if(wake){wake.release().catch(()=>{});wake=null}}
+function stopRec(){if(rec&&rec.state!=='inactive')rec.stop()}
+function choose(stream,types){for(const mimeType of types){if(MediaRecorder.isTypeSupported(mimeType)){try{return new MediaRecorder(stream,{mimeType,videoBitsPerSecond:3500000})}catch{}}}return new MediaRecorder(stream)}
+function startRecorder(){
+ const canvas=document.createElement('canvas');canvas.width=720;canvas.height=1280;
+ try{const ctx=canvas.getContext('2d',{alpha:false});if(!ctx||!canvas.captureStream)throw Error();const paint=()=>{if(film.readyState>=2)ctx.drawImage(film,0,0,720,1280);drawTick=requestAnimationFrame(paint)};paint();
+ canvasStream=canvas.captureStream(24);const streams=[...canvasStream.getVideoTracks(),...mic.getAudioTracks()];const full=new MediaStream(streams);
+ if(!full.getVideoTracks().length)throw Error();rec=choose(full,['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus']);lastMode='video';
+ }catch{cancelAnimationFrame(drawTick);if(canvasStream)canvasStream.getTracks().forEach(t=>t.stop());canvasStream=null;rec=choose(mic,['audio/mp4','audio/webm;codecs=opus','audio/webm']);lastMode='audio'}
+}
+start.onclick=async()=>{
+ start.disabled=true;result.querySelector('video, audio')?.pause();msg('Préparation du micro…');
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){msg('Ce navigateur ne propose pas la prise de son. Vous pouvez enregistrer le texte dans Dictaphone.');start.disabled=false;return}
+ try{
+  mic=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+  if(document.hidden)throw Error();
+  film.pause();film.currentTime=0;film.controls=false;film.muted=true;
+  if(film.readyState<2)await new Promise((ok,fail)=>{let timeout=setTimeout(()=>{clean();fail(Error())},12000);function clean(){clearTimeout(timeout);film.removeEventListener('loadeddata',loaded);film.removeEventListener('error',err)}function loaded(){clean();ok()}function err(){clean();fail(Error())}film.addEventListener('loadeddata',loaded);film.addEventListener('error',err);film.load()});
+  startRecorder();const pieces=[];let err=false;
+  rec.ondataavailable=e=>{if(e.data.size)pieces.push(e.data)};
+  rec.onerror=()=>{err=true;msg('La prise a été interrompue. Vous pouvez utiliser Dictaphone.');film.pause();stopRec();release()};
+  rec.onstop=()=>{const type=rec.mimeType||pieces[0]?.type||'';release();rec=null;if(err||!pieces.length)return;
+   const blob=new Blob(pieces,{type});if(takeUrl)URL.revokeObjectURL(takeUrl);takeUrl=URL.createObjectURL(blob);result.replaceChildren();
+   const preview=document.createElement(lastMode);preview.controls=true;preview.setAttribute('playsinline','');preview.src=takeUrl;result.appendChild(preview);
+   const link=document.createElement('a');link.href=takeUrl;link.className='download';link.download='Faicel_Missaoui_Cube.'+(type.includes('mp4')?(lastMode==='video'?'mp4':'m4a'):'webm');link.textContent=lastMode==='video'?'Télécharger ma vidéo avec ma voix':'Télécharger ma voix';result.appendChild(link);msg('Prise terminée. Écoutez-la avant de la télécharger.');};
+  if(navigator.wakeLock){try{wake=await navigator.wakeLock.request('screen')}catch{}}
+  for(let i=3;i>0;i--){msg('Départ dans '+i+'…');await new Promise(ok=>setTimeout(ok,1000));if(document.hidden||!mic)throw Error()}
+  rec.start(350);await film.play();stop.hidden=false;
+  msg(lastMode==='video'?'Enregistrement de la vidéo et de votre voix en cours.':'Enregistrement de votre voix seule sur cet appareil. Vous pourrez la télécharger pour le montage.');
+ }catch(e){if(rec?.state==='recording'){rec.onstop=null;stopRec()}rec=null;release();msg(e?.name==='NotAllowedError'?'Micro ou lecture non autorisés. Autorisez l’accès ou utilisez Dictaphone.':'La prise n’a pas pu démarrer. Vous pouvez enregistrer le texte dans Dictaphone.')}
+};
+stop.onclick=()=>{if(mic)mic.getAudioTracks().forEach(t=>t.stop());stop.hidden=true;if(lastMode==='video'&&!film.ended){msg('Micro coupé. La vidéo se termine avant le téléchargement.')}else{film.pause();stopRec()}};
+film.addEventListener('ended',stopRec);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mic){film.pause();if(rec?.state==='recording')stopRec();else release()}});
+window.addEventListener('pagehide',()=>{stopRec();release()});
+</script></body></html>
