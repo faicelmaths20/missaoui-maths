@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cahier d’hiver · QFM de sixième · Faicel Missaoui</title>
+<meta name="theme-color" content="#f4f8f4">
+<meta name="description" content="Révise à ton rythme avec le QFM de Faicel Missaoui. Les 24 exercices et les 6 défis du cahier de sixième, des indices et des corrections expliquées.">
+<meta property="og:title" content="Cahier d’hiver • QFM de mathématiques • 6e">
+<meta property="og:description" content="100 questions en 8 étapes, des coups de pouce et des étoiles à gagner. Faicel Missaoui • ISC Carthage">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://faicelmaths20.github.io/missaoui-maths/6e/qfm-hiver/hiver.webp">
+<meta property="og:url" content="https://faicelmaths20.github.io/missaoui-maths/6e/qfm-hiver/">
+<link rel="icon" href="etoile.svg" type="image/svg+xml">
+<link rel="preload" href="hiver.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="questions.js"></script>
+<script defer src="figures.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell headerin">
+    <img class="isc" width="700" height="117" src="isc.webp" alt="ISC Carthage, établissement partenaire de l’AEFE. Grandir en confiance.">
+    <div class="byline"><b>Faicel Missaoui</b><span>Professeur de mathématiques</span></div>
+    <a id="share" class="share" target="_blank" rel="noopener noreferrer" aria-label="Partager le cahier d’hiver sur WhatsApp" href="https://wa.me/?text=https%3A%2F%2Ffaicelmaths20.github.io%2Fmissaoui-maths%2F6e%2Fqfm-hiver%2F">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M3.9 17.1a9.55 9.55 0 1 1 3.4 3.3l-5 1.4z"/><path fill="currentColor" d="M8.44 6.45c-.86 0-1.87 1.3-1.87 2.85 0 2.12 2.75 5.62 5.46 6.95 2.55 1.24 4.37 1.2 5.21-.56.22-.45.36-1.08.17-1.35-.24-.28-2.1-1.18-2.62-1.29-.24-.06-.43.06-.69.4l-.8.98c-.16.15-.42.12-.75-.02a8.28 8.28 0 0 1-3.47-3.07c-.21-.33-.16-.54.19-.9.57-.61.81-1.01.68-1.39L8.99 6.7c-.12-.23-.27-.25-.55-.25Z"/></svg><span>Partager</span>
+    </a>
+  </div>
+</header>
+<main class="shell">
+  <section class="banner" aria-label="Cahier de vacances">
+    <div class="landscape" aria-hidden="true"></div>
+    <div class="headline">
+      <div class="eyebrow"><i data-icon="snow"></i> QFM <em>•</em> MATHÉMATIQUES <em>•</em> 6<sup>e</sup></div>
+      <h1>Cahier d’hiver</h1>
+      <div class="sub"><span>100 questions</span><i></i><span class="hide-small">24 exercices</span><i class="hide-small"></i><span>6 défis</span></div>
+    </div>
+  </section>
+  <nav class="pocket" aria-label="Navigation du cahier">
+    <button data-do="chapters"><i data-icon="map"></i>Mon parcours<i data-icon="down"></i></button>
+    <button data-do="report"><i data-icon="chart"></i>Mon bilan</button>
+  </nav>
+  <div id="storageWarn" role="status" hidden>La sauvegarde est indisponible dans ce navigateur. Garde cet onglet ouvert pour conserver ta progression.</div>
+  <div class="workspace">
+    <div class="learner">
+      <section class="quiz card" id="quiz" aria-label="Question en cours">
+        <div id="reviewBar" hidden></div>
+        <div class="qtop">
+          <button class="qnumber" data-do="jump" title="Choisir une question" aria-label="Choisir une question"><i data-icon="grid"></i><span id="num"></span><i data-icon="down"></i></button>
+          <button class="stars" data-do="report" aria-label="Voir mon bilan"><img src="etoile.svg" width="23" height="23" alt=""><span id="starCount">0 étoile</span></button>
+        </div>
+        <div class="track" id="track" role="progressbar" aria-label="Questions réussies" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+        <div class="question" id="question">
+          <div id="meta" class="meta"></div>
+          <h2 id="prompt" tabindex="-1"></h2>
+          <div id="extra" hidden></div>
+          <div class="figure" id="figure" hidden></div>
+        </div>
+        <div id="choices" aria-labelledby="prompt" role="group"></div>
+        <div id="nudges">
+          <div id="tip" class="notice" hidden></div>
+          <div id="feedback" class="notice" hidden></div>
+        </div>
+        <div class="navigation">
+          <button id="prev" class="iconbtn" title="Question précédente" aria-label="Question précédente" data-do="prev"><i data-icon="left"></i></button>
+          <button id="hint" data-do="hint" class="hintbtn" aria-controls="tip" aria-expanded="false"><i data-icon="bulb"></i>Coup de pouce</button>
+          <button id="next" data-do="next" class="primary"><span id="nextLabel">Suivante</span><i data-icon="right"></i></button>
+        </div>
+      </section>
+      <p class="saveLine" id="saved"><i data-icon="save"></i>Progression enregistrée sur cet appareil</p>
+    </div>
+    <aside id="side" class="card" aria-label="Mon parcours">
+      <div class="sideTitle"><i data-icon="map"></i><h2>Mon parcours</h2></div>
+      <nav id="chapters" aria-label="Choisir une étape"></nav>
+      <div class="sideBase"><button class="secondary" data-do="report"><i data-icon="chart"></i>Mon bilan</button></div>
+    </aside>
+  </div>
+  <footer><span>Faicel Missaoui <b>·</b> ISC Carthage</span><button data-do="guide"><i data-icon="info"></i>Mode d’emploi</button></footer>
+  <noscript>Active JavaScript pour répondre aux questions et afficher les figures.</noscript>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modal-head"><h2 id="modalTitle"></h2><button data-do="close" aria-label="Fermer" class="iconbtn"><i data-icon="close"></i></button></div>
+  <div id="modalBody"></div>
+</dialog>
+<div id="srLive" class="srOnly" role="status" aria-atomic="true"></div>
+<div id="effects" aria-hidden="true"></div>
+</body>
+</html>
